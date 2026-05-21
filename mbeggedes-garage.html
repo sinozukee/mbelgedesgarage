@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mbeggedes Garage - Bengkel Service Motor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --br:#1a1a1a;--or:#E85D04;--or2:#9C2A00;--or-lt:#FFF0E6;
+    --wa:#25D366;--wa2:#128C7E;
+    --ink:#1a1a1a;--ink2:#555;
+    --surf:#fff;--surf2:#f5f5f3;
+    --bd:rgba(0,0,0,0.1);
+    --radius-md:8px;--radius-lg:12px;
+  }
+  body{font-family:'Barlow',sans-serif;color:var(--ink);background:#f0ede8;min-height:100vh;padding:2rem 1rem}
+  .wrap{max-width:860px;margin:0 auto}
+
+  /* HERO */
+  .hero{background:var(--br);border-radius:var(--radius-lg);padding:2.5rem 2rem 2rem;margin-bottom:2rem;position:relative;overflow:hidden}
+  .hero-accent{position:absolute;right:-20px;top:-20px;width:200px;height:200px;border-radius:50%;background:var(--or);opacity:.12}
+  .hero-accent2{position:absolute;right:60px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:var(--or);opacity:.08}
+  .hero-tag{display:inline-flex;align-items:center;gap:6px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--or);color:#fff;padding:4px 14px;border-radius:4px;margin-bottom:1.25rem}
+  .hero h1{font-family:'Barlow Condensed',sans-serif;font-size:2.4rem;font-weight:800;color:#fff;line-height:1.05;margin-bottom:.6rem;text-transform:uppercase;letter-spacing:.02em}
+  .hero h1 span{color:var(--or)}
+  .hero p{color:rgba(255,255,255,.65);font-size:.9rem;max-width:480px;line-height:1.6}
+  .hero-cta{margin-top:1.5rem;display:flex;gap:10px;flex-wrap:wrap}
+
+  /* BUTTONS */
+  .btn-o{background:var(--or);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase;padding:10px 22px;border-radius:4px;border:none;cursor:pointer;transition:background .15s,transform .15s;display:inline-flex;align-items:center;gap:6px}
+  .btn-o:hover{background:var(--or2);transform:translateY(-2px)}
+  .btn-g{background:transparent;color:rgba(255,255,255,.8);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase;padding:10px 22px;border-radius:4px;border:1px solid rgba(255,255,255,.25);cursor:pointer;transition:border-color .15s,color .15s}
+  .btn-g:hover{border-color:rgba(255,255,255,.5);color:#fff}
+  .btn-wa{background:var(--wa);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase;padding:10px 22px;border-radius:4px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s,transform .15s;text-decoration:none}
+  .btn-wa:hover{background:var(--wa2);transform:translateY(-2px)}
+  .btn-wa-outline{background:transparent;color:var(--wa);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:.05em;text-transform:uppercase;padding:9px 18px;border-radius:4px;border:1.5px solid var(--wa);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s,color .15s;text-decoration:none}
+  .btn-wa-outline:hover{background:var(--wa);color:#fff}
+
+  /* WA BAR */
+  .wa-bar{background:#EAF3DE;border:0.5px solid #C0DD97;border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:2rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .wa-bar-text{display:flex;align-items:center;gap:10px}
+  .wa-icon{width:38px;height:38px;background:var(--wa);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .wa-icon svg{width:20px;height:20px;fill:#fff}
+  .wa-bar-title{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;color:#27500A}
+  .wa-bar-sub{font-size:.78rem;color:#3B6D11}
+
+  /* SECTION LABELS */
+  .slabel{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:.5rem}
+  .stitle{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);margin-bottom:1.25rem}
+  .divider{height:1px;background:var(--bd);margin:0 0 1.75rem}
+
+  /* SERVICES */
+  .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:2rem}
+  .svc{background:var(--surf);border:1px solid var(--bd);border-radius:var(--radius-lg);padding:1.1rem .9rem;cursor:pointer;transition:border-color .2s,transform .15s}
+  .svc:hover{border-color:var(--or);transform:translateY(-3px)}
+  .svc.on{border:2px solid var(--or);background:var(--or-lt)}
+  .svc-ico{width:36px;height:36px;border-radius:6px;background:var(--or-lt);display:flex;align-items:center;justify-content:center;margin-bottom:.65rem;font-size:18px}
+  .svc.on .svc-ico{background:#fff}
+  .svc-n{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;text-transform:uppercase;color:var(--ink);margin-bottom:.2rem}
+  .svc-p{font-size:.78rem;color:var(--or);font-weight:500}
+
+  /* FORM */
+  .form-box{background:var(--surf);border:1px solid var(--bd);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:2rem}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .frow.full{grid-template-columns:1fr}
+  @media(max-width:540px){.frow{grid-template-columns:1fr}}
+  .ff label{display:block;font-size:12px;font-weight:500;color:var(--ink2);margin-bottom:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+  .ff input,.ff select,.ff textarea{width:100%;background:var(--surf2);border:1px solid var(--bd);border-radius:var(--radius-md);padding:9px 12px;font-family:'Barlow',sans-serif;font-size:.88rem;color:var(--ink);outline:none;transition:border-color .15s}
+  .ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--or)}
+  .ff textarea{resize:vertical;min-height:72px}
+  .sub{width:100%;margin-top:1rem;padding:12px;background:var(--br);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;border:none;border-radius:4px;cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+  .sub:hover{background:var(--or)}
+
+  /* ANTRIAN */
+  .antrian{background:var(--surf);border:1px solid var(--bd);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:2rem}
+  .aq{display:flex;align-items:center;gap:12px;padding:.65rem 0;border-bottom:1px solid var(--bd)}
+  .aq:last-child{border-bottom:none}
+  .aq-num{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:800}
+  .num-or{background:var(--or-lt);color:var(--or2)}
+  .num-gr{background:#EAF3DE;color:#3B6D11}
+  .num-am{background:#FAEEDA;color:#854F0B}
+  .aq-info{flex:1}
+  .aq-motor{font-size:.9rem;font-weight:500;color:var(--ink)}
+  .aq-detail{font-size:.75rem;color:var(--ink2)}
+  .aq-badge{font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:20px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+  .b-selesai{background:#EAF3DE;color:#27500A}
+  .b-proses{background:#FAEEDA;color:#633806}
+  .b-tunggu{background:var(--or-lt);color:var(--or2)}
+
+  /* BLOG */
+  .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:2rem}
+  .blog{background:var(--surf);border:1px solid var(--bd);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:border-color .2s,transform .15s;text-decoration:none;display:block}
+  .blog:hover{border-color:var(--or);transform:translateY(-3px)}
+  .blog-img{height:96px;background:var(--surf2);display:flex;align-items:center;justify-content:center;font-size:2.8rem;border-bottom:1px solid var(--bd)}
+  .blog-body{padding:.9rem}
+  .blog-cat{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--or);margin-bottom:.35rem;font-family:'Barlow Condensed',sans-serif}
+  .blog-t{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);margin-bottom:.4rem;line-height:1.25}
+  .blog-m{font-size:.75rem;color:var(--ink2)}
+
+  /* TOAST */
+  #toast{position:fixed;bottom:24px;right:24px;background:var(--wa2);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;padding:10px 20px;border-radius:4px;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;pointer-events:none;z-index:999;display:flex;align-items:center;gap:8px}
+  #toast.show{opacity:1;transform:translateY(0)}
+
+  /* FOOTER */
+  .footer{text-align:center;padding:2rem 0 1rem;font-size:.78rem;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-accent"></div>
+    <div class="hero-accent2"></div>
+    <div class="hero-tag">&#x1F6F5; Roda Dua Spesialis</div>
+    <h1>Mbeggedes Garage<br><span>Bengkel Service Motor</span></h1>
+    <p>Servis motor roda dua semua merek — matic, bebek, sport. Cepat beres, harga jelas, garansi pengerjaan.</p>
+    <div class="hero-cta">
+      <button class="btn-o" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+        &#128197; Booking Sekarang
+      </button>
+      <a class="btn-wa" href="https://wa.me/6282298874824?text=Halo%20Mbeggedes%20Garage%2C%20saya%20ingin%20tanya%20layanan%20servis%20motor" target="_blank">
+        <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.116 1.522 5.847L.057 23.882l6.197-1.623A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.373l-.36-.214-3.676.964.979-3.581-.234-.368A9.818 9.818 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+        Hubungi via WA
+      </a>
+      <button class="btn-g" onclick="document.getElementById('status').scrollIntoView({behavior:'smooth'})">Cek Antrian</button>
+    </div>
+  </div>
+
+  <!-- WA BAR -->
+  <div class="wa-bar">
+    <div class="wa-bar-text">
+      <div class="wa-icon">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.116 1.522 5.847L.057 23.882l6.197-1.623A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.373l-.36-.214-3.676.964.979-3.581-.234-.368A9.818 9.818 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+      </div>
+      <div>
+        <div class="wa-bar-title">Ada pertanyaan? Chat langsung!</div>
+        <div class="wa-bar-sub">+62 822-9887-4824 &middot; Senin&ndash;Sabtu 08.00&ndash;17.00 WIB</div>
+      </div>
+    </div>
+    <a class="btn-wa-outline" href="https://wa.me/6282298874824?text=Halo%20Mbeggedes%20Garage%2C%20saya%20mau%20tanya%20harga%20servis%20motor" target="_blank">
+      Chat Sekarang
+    </a>
+  </div>
+
+  <!-- LAYANAN -->
+  <div class="slabel">Layanan</div>
+  <div class="stitle">Pilih Jenis Servis Motor</div>
+  <div class="svc-grid" id="svcs">
+    <div class="svc on" data-s="Ganti Oli Motor"><div class="svc-ico">🛢️</div><div class="svc-n">Ganti Oli</div><div class="svc-p">Mulai Rp 45.000</div></div>
+    <div class="svc" data-s="Tune Up Motor"><div class="svc-ico">🔧</div><div class="svc-n">Tune Up</div><div class="svc-p">Mulai Rp 80.000</div></div>
+    <div class="svc" data-s="Ganti Ban Motor"><div class="svc-ico">⭕</div><div class="svc-n">Ganti Ban</div><div class="svc-p">Mulai Rp 100.000</div></div>
+    <div class="svc" data-s="Servis Karburator / Injeksi"><div class="svc-ico">⚙️</div><div class="svc-n">Karbu / Injeksi</div><div class="svc-p">Mulai Rp 65.000</div></div>
+    <div class="svc" data-s="Ganti Kampas Rem"><div class="svc-ico">🔴</div><div class="svc-n">Kampas Rem</div><div class="svc-p">Mulai Rp 55.000</div></div>
+    <div class="svc" data-s="Servis CVT / Rantai"><div class="svc-ico">🔩</div><div class="svc-n">CVT / Rantai</div><div class="svc-p">Mulai Rp 90.000</div></div>
+    <div class="svc" data-s="Ganti Aki Motor"><div class="svc-ico">⚡</div><div class="svc-n">Ganti Aki</div><div class="svc-p">Mulai Rp 120.000</div></div>
+    <div class="svc" data-s="Servis Kelistrikan Motor"><div class="svc-ico">💡</div><div class="svc-n">Kelistrikan</div><div class="svc-p">Mulai Rp 50.000</div></div>
+  </div>
+
+  <!-- BOOKING -->
+  <div id="booking" class="form-box">
+    <div class="slabel">Formulir Booking</div>
+    <div class="stitle" style="margin-bottom:1.1rem">Jadwalkan Servis Motor</div>
+    <div class="frow">
+      <div class="ff"><label>Nama Pemilik</label><input type="text" id="fn" placeholder="Contoh: Agus Riyanto"/></div>
+      <div class="ff"><label>No. HP / WA</label><input type="text" id="fp" placeholder="0812-xxxx-xxxx"/></div>
+    </div>
+    <div class="frow">
+      <div class="ff"><label>Jenis Motor</label>
+        <select id="fv"><option>Motor Matic</option><option>Motor Bebek</option><option>Motor Sport</option><option>Motor Trail</option><option>Skuter Premium</option></select>
+      </div>
+      <div class="ff"><label>Merek &amp; Tipe</label><input type="text" id="ft" placeholder="Honda Beat / Yamaha NMAX"/></div>
+    </div>
+    <div class="frow">
+      <div class="ff"><label>Plat Nomor</label><input type="text" id="fpl" placeholder="B 1234 ABC"/></div>
+      <div class="ff"><label>Tahun Motor</label><input type="text" id="fyr" placeholder="2019"/></div>
+    </div>
+    <div class="frow">
+      <div class="ff"><label>Jenis Servis</label>
+        <select id="fs">
+          <option>Ganti Oli Motor</option>
+          <option>Tune Up Motor</option>
+          <option>Ganti Ban Motor</option>
+          <option>Servis Karburator / Injeksi</option>
+          <option>Ganti Kampas Rem</option>
+          <option>Servis CVT / Rantai</option>
+          <option>Ganti Aki Motor</option>
+          <option>Servis Kelistrikan Motor</option>
+        </select>
+      </div>
+      <div class="ff"><label>Tanggal Booking</label><input type="date" id="fd"/></div>
+    </div>
+    <div class="frow full">
+      <div class="ff"><label>Keluhan Motor</label><textarea id="fk" placeholder="Contoh: Mesin brebet saat pagi, rantai bunyi, rem kurang pakem..."></textarea></div>
+    </div>
+    <button class="sub" onclick="submitForm()">
+      <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.116 1.522 5.847L.057 23.882l6.197-1.623A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.373l-.36-.214-3.676.964.979-3.581-.234-.368A9.818 9.818 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+      Kirim Booking via WA
+    </button>
+  </div>
+
+  <!-- STATUS ANTRIAN -->
+  <div id="status">
+    <div class="slabel">Monitoring</div>
+    <div class="stitle">Antrian Servis Hari Ini</div>
+    <div class="antrian">
+      <div class="aq">
+        <div class="aq-num num-gr">&#10003;</div>
+        <div class="aq-info"><div class="aq-motor">Honda Beat FI &mdash; D 3391 MK</div><div class="aq-detail">Ganti oli + filter &middot; Mekanik: Pak Hendra</div></div>
+        <span class="aq-badge b-selesai">Selesai</span>
+      </div>
+      <div class="aq">
+        <div class="aq-num num-am">02</div>
+        <div class="aq-info"><div class="aq-motor">Yamaha NMAX 155 &mdash; B 7712 RR</div><div class="aq-detail">Servis CVT + ganti v-belt &middot; Mekanik: Pak Joko</div></div>
+        <span class="aq-badge b-proses">Proses</span>
+      </div>
+      <div class="aq">
+        <div class="aq-num num-am">03</div>
+        <div class="aq-info"><div class="aq-motor">Honda Vario 160 &mdash; T 5509 ZP</div><div class="aq-detail">Tune up + karbu &middot; Mekanik: Pak Anto</div></div>
+        <span class="aq-badge b-proses">Proses</span>
+      </div>
+      <div class="aq">
+        <div class="aq-num num-or">04</div>
+        <div class="aq-info"><div class="aq-motor">Kawasaki KLX 150 &mdash; Z 2201 QQ</div><div class="aq-detail">Ganti ban depan belakang &middot; Antrean ke-4</div></div>
+        <span class="aq-badge b-tunggu">Menunggu</span>
+      </div>
+      <div class="aq">
+        <div class="aq-num num-or">05</div>
+        <div class="aq-info"><div class="aq-motor">Yamaha Aerox 155 &mdash; B 4418 SS</div><div class="aq-detail">Servis rem + ganti kampas &middot; Antrean ke-5</div></div>
+        <span class="aq-badge b-tunggu">Menunggu</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- BLOG -->
+  <div class="slabel">Blog &amp; Tips</div>
+  <div class="stitle">Artikel Perawatan Motor</div>
+  <div class="blog-grid">
+    <div class="blog">
+      <div class="blog-img">🔧</div>
+      <div class="blog-body"><div class="blog-cat">Perawatan Matic</div><div class="blog-t">Tips Mesin Matic Awet &amp; Tidak Boros</div><div class="blog-m">15 Mei 2026 &middot; 5 min baca</div></div>
+    </div>
+    <div class="blog">
+      <div class="blog-img">⭕</div>
+      <div class="blog-body"><div class="blog-cat">CVT &amp; Transmisi</div><div class="blog-t">Tanda CVT Matic Mulai Rusak, Jangan Diabaikan</div><div class="blog-m">10 Mei 2026 &middot; 4 min baca</div></div>
+    </div>
+    <div class="blog">
+      <div class="blog-img">⚙️</div>
+      <div class="blog-body"><div class="blog-cat">Mesin &amp; Injeksi</div><div class="blog-t">Karburator vs Injeksi: Bedanya &amp; Cara Servis</div><div class="blog-m">3 Mei 2026 &middot; 6 min baca</div></div>
+    </div>
+    <div class="blog">
+      <div class="blog-img">🛢️</div>
+      <div class="blog-body"><div class="blog-cat">Oli &amp; Pelumas</div><div class="blog-t">Kapan Ganti Oli Motor? Ini Panduan Lengkapnya</div><div class="blog-m">28 Apr 2026 &middot; 3 min baca</div></div>
+    </div>
+  </div>
+
+  <div class="footer">&copy; 2026 Mbeggedes Garage &mdash; Bengkel Service Motor. All rights reserved.</div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">&#9989; Mengarahkan ke WhatsApp...</div>
+
+<script>
+const WA = '6282298874824';
+const NAMA = 'Mbeggedes Garage - Bengkel Service Motor';
+
+const svcs = document.querySelectorAll('.svc');
+const fsSel = document.getElementById('fs');
+
+svcs.forEach(s => {
+  s.addEventListener('click', () => {
+    svcs.forEach(x => x.classList.remove('on'));
+    s.classList.add('on');
+    const nm = s.dataset.s;
+    for (let i = 0; i < fsSel.options.length; i++) {
+      if (fsSel.options[i].text === nm) { fsSel.selectedIndex = i; break; }
+    }
+  });
+});
+
+fsSel.addEventListener('change', () => {
+  const v = fsSel.value;
+  svcs.forEach(s => s.classList.toggle('on', s.dataset.s === v));
+});
+
+document.getElementById('fd').value = new Date().toISOString().split('T')[0];
+
+function submitForm() {
+  const n  = document.getElementById('fn').value.trim();
+  const p  = document.getElementById('fp').value.trim();
+  const v  = document.getElementById('fv').value;
+  const t  = document.getElementById('ft').value.trim();
+  const pl = document.getElementById('fpl').value.trim();
+  const yr = document.getElementById('fyr').value.trim();
+  const sv = document.getElementById('fs').value;
+  const fd = document.getElementById('fd').value;
+  const k  = document.getElementById('fk').value.trim();
+
+  if (!n || !p) { alert('Nama dan No. HP wajib diisi.'); return; }
+
+  let msg = `Halo ${NAMA}, saya ingin booking servis motor.\n\n`;
+  msg += `Nama: ${n}\nNo. HP: ${p}\nJenis Motor: ${v}`;
+  if (t)  msg += `\nMerek & Tipe: ${t}`;
+  if (pl) msg += `\nPlat Nomor: ${pl}`;
+  if (yr) msg += `\nTahun: ${yr}`;
+  msg += `\nServis: ${sv}`;
+  if (fd) msg += `\nTanggal: ${fd}`;
+  if (k)  msg += `\nKeluhan: ${k}`;
+  msg += `\n\nMohon konfirmasinya, terima kasih!`;
+
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
